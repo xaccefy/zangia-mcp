@@ -651,7 +651,7 @@ export class MockZangiaServer {
     }
 
     if (action === "create") {
-      const payload = section === "skill" ? body.data : body.data;
+      const payload = Array.isArray(body) ? body : body.data;
       const items = Array.isArray(payload) ? payload : [payload];
       const created = items.map((item) => ({ ...(item as Record<string, unknown>), id: this.nextId++ }));
       this.cv[prop] = [...list, ...created];

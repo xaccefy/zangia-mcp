@@ -146,7 +146,7 @@ test("experience update includes id, langId, and null endOn for current job", ()
   });
 });
 
-test("skill create uses the rate type as the wrapper langId field", () => {
+test("skill create posts the bare skill array expected by the live API", () => {
   assert.equal(rateTypeForSkillGroup(3), "percent");
   assert.equal(rateTypeForSkillGroup(2), "options");
   assert.equal(rateTypeForSkillGroup(6), "none");
@@ -158,10 +158,7 @@ test("skill create uses the rate type as the wrapper langId field", () => {
     data: { skillGroup: 3, skillId: 704, title: "Javascript" },
   });
   assert.equal(request.path, "/user/cv/create/skill");
-  assert.deepEqual(request.body, {
-    langId: "percent",
-    data: [{ skillGroup: 3, skillId: 704, rateId: 0, title: "Javascript" }],
-  });
+  assert.deepEqual(request.body, [{ skillGroup: 3, skillId: 704, rateId: 0, title: "Javascript" }]);
 
   assert.throws(
     () =>

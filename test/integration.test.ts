@@ -246,9 +246,8 @@ test("authenticated CV editing feeds job-fit analysis and guarded application", 
       data: { skillGroup: 3, skillId: 704, title: "Javascript" },
     });
     assert.equal(skillOne.isError, false);
-    const skillBody = requestsTo("POST", "/user/cv/create/skill").at(-1)?.body as Record<string, unknown>;
-    assert.equal(skillBody.langId, "percent");
-    assert.deepEqual(skillBody.data, [{ skillGroup: 3, skillId: 704, rateId: 0, title: "Javascript" }]);
+    const skillBody = requestsTo("POST", "/user/cv/create/skill").at(-1)?.body;
+    assert.deepEqual(skillBody, [{ skillGroup: 3, skillId: 704, rateId: 0, title: "Javascript" }]);
 
     const fitOne = await call(client, "zangia_job_fit", { jobCode: "mockjob1", langId: 1, action: "analyze" });
     assert.equal(fitOne.isError, false);

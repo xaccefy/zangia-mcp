@@ -206,7 +206,8 @@ export function buildCvJsonRequest(input: {
       return {
         method: "POST",
         path: "/user/cv/create/skill",
-        body: { langId: [...rateTypes][0] ?? "none", data: items },
+        // The live Zangia endpoint expects the skill object/array as the bare request body.
+        body: items,
       };
     }
     return {
