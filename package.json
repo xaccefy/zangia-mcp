@@ -1,0 +1,47 @@
+{
+  "name": "zangia-mcp",
+  "version": "1.0.0",
+  "description": "Zangia.mn-ийн ажил хайгчийн бүртгэлд зориулсан MCP сервер — ажил хайх, CV засах, тохирлын шинжилгээ хийх, ажилд өргөдөл гаргах.",
+  "license": "MIT",
+  "author": "xaccefy",
+  "homepage": "https://github.com/xaccefy/zangia-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xaccefy/zangia-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xaccefy/zangia-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "zangia",
+    "jobs",
+    "mongolia",
+    "cv",
+    "typescript"
+  ],
+  "type": "module",
+  "private": true,
+  "bin": {
+    "zangia-mcp": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
